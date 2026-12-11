@@ -106,16 +106,6 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 @media(max-width:700px){nav.top ul{display:none}}
 </style>
 <div class="bar" id="bar"></div>
-<style>
-.snd{position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:22;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border:1px solid rgba(255,241,226,.4);background:rgba(10,3,6,.55);color:var(--txt);font:500 14px var(--g);cursor:pointer;opacity:0;transition:opacity .8s,background .25s,border-color .25s}
-.snd.show{opacity:1}.snd:hover{border-color:var(--acc)}
-.snd svg{width:22px;height:18px}.snd rect{fill:currentColor;transform-origin:center;transform-box:fill-box}
-.snd[aria-pressed=false] rect{transform:scaleY(.25);opacity:.6}
-.snd[aria-pressed=true]{border-color:var(--acc)}.snd[aria-pressed=true] rect{fill:var(--acc);animation:eq 1.4s ease-in-out infinite}
-.snd[aria-pressed=true] rect:nth-child(2){animation-delay:.2s}.snd[aria-pressed=true] rect:nth-child(3){animation-delay:.45s}.snd[aria-pressed=true] rect:nth-child(4){animation-delay:.1s}
-@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
-</style>
-<button class="snd" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 22 18" aria-hidden="true"><rect x="1" y="3" width="3" height="12"/><rect x="7" y="0" width="3" height="18"/><rect x="13" y="4" width="3" height="10"/><rect x="19" y="6" width="3" height="6"/></svg><span>Sound off</span></button>
 <nav class="top" aria-label="Main">
   <a class="me" href="#title">Sharan S</a>
   <ul><li><a href="#ch1">Story</a></li><li><a href="#ch4">Work</a></li><li><a href="#ch6">Life</a></li><li><a href="#ch7">Contact</a></li></ul>
@@ -559,8 +549,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   const states = $$('#states .st'), kata = $$('#kata li'), convo = $$('#convo li'), pipe = $$('#pipe li');
   const orb = $('#orb'), orbst = $('#orbst');
   const sName = { listen: 'Listening', speak: 'Speaking', gate: 'Waiting for yes', done: 'Done' };
-  let lastCut = 0;
-  const showCut = n => { if (n > lastCut && typeof Sound !== 'undefined') Sound.play('shing'); lastCut = n; states.forEach((s, i) => s.classList.toggle('on', i === n)); kata.forEach((k, i) => k.classList.toggle('on', i < n)); $('#cutn').textContent = n ? `Cut ${n} of 5` : 'Before'; };
+  const showCut = n => { states.forEach((s, i) => s.classList.toggle('on', i === n)); kata.forEach((k, i) => k.classList.toggle('on', i < n)); $('#cutn').textContent = n ? `Cut ${n} of 5` : 'Before'; };
   const showConvo = n => { convo.forEach((li, i) => li.classList.toggle('hide', i >= n)); const c = convo[Math.max(0, n - 1)].dataset.s; orb.dataset.s = c; orbst.textContent = sName[c]; };
   const showPipe = n => pipe.forEach((li, i) => li.classList.toggle('on', i < n));
 
@@ -583,78 +572,6 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
     if (!reduce) requestAnimationFrame(draw);
   };
   draw();
-
-  // ---------- sound: off until the visitor asks; built with Web Audio, no files
-  const mix = { tw: 0 };
-  const sfxOK = !reduce;
-  const snd = $('#snd');
-  const Sound = (() => {
-    let ctx = null, master, on = false, timers = [], wind, windF, drone, droneF;
-    const noiseBuf = () => { const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0); let l = 0;
-      for (let i = 0; i < d.length; i++) { l = (l + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5; } return b; };
-    const whiteBuf = () => { const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
-    let white;
-    function build() {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain(); master.gain.value = 0;
-      const comp = ctx.createDynamicsCompressor(); master.connect(comp).connect(ctx.destination);
-      white = whiteBuf();
-      // wind: brown noise through a wandering band-pass
-      const src = ctx.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
-      windF = ctx.createBiquadFilter(); windF.type = 'bandpass'; windF.Q.value = .7; windF.frequency.value = 500;
-      const lfo = ctx.createOscillator(), lfoG = ctx.createGain(); lfo.frequency.value = .07; lfoG.gain.value = 280; lfo.connect(lfoG).connect(windF.frequency); lfo.start();
-      wind = ctx.createGain(); wind.gain.value = 0; src.connect(windF).connect(wind).connect(master); src.start();
-      // drone: a soft open fifth
-      drone = ctx.createGain(); drone.gain.value = 0; droneF = ctx.createBiquadFilter(); droneF.type = 'lowpass'; droneF.frequency.value = 600;
-      [[110, 0], [164.81, 4], [220, -6]].forEach(([f, dt]) => { const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = dt; o.connect(droneF); o.start(); });
-      droneF.connect(drone).connect(master);
-    }
-    const level = () => { const n = night, d = 1 - n; return { wind: .16 * d + .07 * n, drone: (.035 + .02 * mix.tw) * d + .012 * n, cut: 500 + 900 * mix.tw * d }; };
-    function tick() { if (!on) return; const L = level(), t = ctx.currentTime;
-      wind.gain.setTargetAtTime(L.wind, t, .8); drone.gain.setTargetAtTime(L.drone, t, 1.2); droneF.frequency.setTargetAtTime(L.cut, t, 1); }
-    // night: crickets and chimes
-    function cricket() { if (on && night > .4) { const t = ctx.currentTime + .02, g = ctx.createGain(), o = ctx.createOscillator(), pan = ctx.createStereoPanner();
-        o.frequency.value = 4300 + Math.random() * 500; pan.pan.value = Math.random() * 1.6 - .8; g.gain.value = 0; o.connect(g).connect(pan).connect(master);
-        for (let k = 0; k < 3; k++) { const s0 = t + k * .07; g.gain.setValueAtTime(0, s0); g.gain.linearRampToValueAtTime(.018 * night, s0 + .012); g.gain.linearRampToValueAtTime(0, s0 + .04); }
-        o.start(t); o.stop(t + .3); }
-      timers.push(setTimeout(cricket, 700 + Math.random() * 1800)); }
-    const penta = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093];
-    function chime() { if (on && night > .5) { const t = ctx.currentTime, f = penta[Math.floor(Math.random() * penta.length)];
-        [[1, .05], [2.76, .015], [5.4, .006]].forEach(([m, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f * m;
-          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a * night, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + 3); o.connect(g).connect(master); o.start(t); o.stop(t + 3.1); }); }
-      timers.push(setTimeout(chime, 2200 + Math.random() * 4000)); }
-    // effects
-    const burst = (dur, type, f, q, g0) => { const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
-      s.buffer = white; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.setValueAtTime(g0, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-      s.connect(fl).connect(g).connect(master); s.start(t); s.stop(t + dur); return fl; };
-    const fx = {
-      shing() { const t = ctx.currentTime; const fl = burst(.5, 'bandpass', 2500, 6, .12); fl.frequency.exponentialRampToValueAtTime(9000, t + .35);
-        [[2400, .05], [3700, .025], [5900, .012]].forEach(([f, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f;
-          g.gain.setValueAtTime(0, t + .04); g.gain.linearRampToValueAtTime(a, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + 1.2); o.connect(g).connect(master); o.start(t); o.stop(t + 1.3); }); },
-      taiko() { const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(48, t + .4);
-        g.gain.setValueAtTime(.32, t); g.gain.exponentialRampToValueAtTime(.0001, t + .9); o.connect(g).connect(master); o.start(t); o.stop(t + 1); burst(.06, 'lowpass', 1200, 1, .12); },
-      brush() { const t = ctx.currentTime, fl = burst(.7, 'bandpass', 900, 1.2, .08); fl.frequency.exponentialRampToValueAtTime(2600, t + .6); }
-    };
-    function set(v) {
-      if (v && !ctx) build();
-      on = v; snd.setAttribute('aria-pressed', v); snd.querySelector('span').textContent = v ? 'Sound on' : 'Sound off';
-      try { localStorage.setItem('sharan-sound', v ? '1' : '0'); } catch (e) {}
-      if (!ctx) return;
-      const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(v ? .9 : 0, t, v ? .6 : .2);
-      timers.forEach(clearTimeout); timers = [];
-      if (v) { ctx.resume(); tick(); timers.push(setTimeout(cricket, 500), setTimeout(chime, 1500)); }
-    }
-    setInterval(() => ctx && tick(), 250);
-    document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });
-    return { set, get on() { return on; }, play(name) { if (on && ctx && sfxOK) fx[name](); } };
-  })();
-  snd.addEventListener('click', () => Sound.set(!Sound.on));
-  setTimeout(() => snd.classList.add('show'), 2500);
-  // a visitor who turned sound on before gets it back on their first click or key press
-  let wasOn = false; try { wasOn = localStorage.getItem('sharan-sound') === '1'; } catch (e) {}
-  if (wasOn) { const resume = e => { if (e.target.closest && e.target.closest('#snd')) return; Sound.set(true); off(); };
-    const off = () => { removeEventListener('pointerdown', resume); removeEventListener('keydown', resume); };
-    addEventListener('pointerdown', resume); addEventListener('keydown', resume); }
 
   if (!fx) { showCut(5); showConvo(5); showPipe(8); states.forEach(s => s.classList.add('on')); return; }
 
@@ -707,7 +624,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   // THE SKY: dusk -> twilight -> sakura night
   const tw = { '--s1': '#2a0c2c', '--s2': '#6b1c40', '--s3': '#c5476a', '--sun': '#f4a98f', '--cloud': '#7a2348', '--far': '#3c1332', '--mid': '#250b22', '--ink': '#0e0510', '--panel': 'rgba(18,6,18,.84)' };
   const nt = { '--s1': '#0d0a1f', '--s2': '#251640', '--s3': '#6e3a6a', '--sun': '#f4a98f', '--cloud': '#2e1a45', '--far': '#1d1232', '--mid': '#130b22', '--ink': '#07040d', '--panel': 'rgba(12,8,24,.86)', '--acc': '#f7b6cf', '--mute': '#d6c3dd' };
-  gsap.timeline({ scrollTrigger: { trigger: '#ch3', start: 'top center', endTrigger: '#ch5', end: 'center center', scrub: 1, onUpdate: s => { mix.tw = s.progress; } } })
+  gsap.timeline({ scrollTrigger: { trigger: '#ch3', start: 'top center', endTrigger: '#ch5', end: 'center center', scrub: 1 } })
     .to(root, { ...tw, ease: 'none' }, 0)
     .to('#sun', { y: 330, ease: 'none' }, 0)
     .to('#clouds', { x: -140, ease: 'none' }, 0);
@@ -722,7 +639,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
 
   // chapter headings: a slash wipe once each
   $$('.ch-h').forEach(h => gsap.from(h.children, { clipPath: 'inset(0 100% 0 0)', opacity: 0, x: -20, stagger: .1, duration: 1.1, ease: 'power3.out',
-    scrollTrigger: { trigger: h, start: 'top 82%', onEnter: () => Sound.play('taiko') } }));
+    scrollTrigger: { trigger: h, start: 'top 82%' } }));
 
   // CHAPTER FIVE: demos play with scroll
   showPipe(0); showConvo(1);
@@ -730,7 +647,6 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   ScrollTrigger.create({ trigger: '#convo', start: 'top 80%', end: 'bottom 30%', scrub: true, onUpdate: s => showConvo(Math.min(5, 1 + Math.floor(s.progress * 5))) });
 
   // CHAPTER SEVEN: the closing quote and the seal
-  $$('.midq, .q3').forEach(q => ScrollTrigger.create({ trigger: q, start: 'top 70%', onEnter: () => Sound.play('brush') }));
   gsap.from('.q3 p', { opacity: 0, y: 30, filter: 'blur(8px)', scrollTrigger: { trigger: '.q3', start: 'top 85%', end: 'top 40%', scrub: 1 } });
 
   addEventListener('load', () => ScrollTrigger.refresh());

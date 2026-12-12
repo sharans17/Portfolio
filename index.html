@@ -21,7 +21,8 @@ h1,h2,h3{font-family:var(--m);font-weight:900;line-height:1.05;margin:0;text-sha
 a{color:inherit}[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1px solid var(--txt);background:none;color:var(--txt);font:500 15px var(--g);text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
-.btn:hover{background:var(--txt);color:var(--ink)}.btn.gold{background:var(--acc);border-color:var(--acc);color:var(--ink)}.btn.gold:hover{background:var(--txt);border-color:var(--txt)}
+.btn.gold{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+@media(hover:hover){.btn:hover{background:var(--txt);color:var(--ink)}.btn.gold:hover{background:var(--txt);border-color:var(--txt)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -37,30 +38,7 @@ a{color:inherit}[hidden]{display:none!important}
 .no-fx .veil{display:none}
 main{position:relative;z-index:1}
 @media(max-width:860px){.fx .battles,.battles{flex-direction:column;width:auto;padding:0 clamp(18px,5vw,64px);gap:16px}.battles .battle,.battles .battle.wide,.bintro{width:auto;max-width:640px}.ch4pin{min-height:0;padding:0}.rail-x{overflow:visible}}
-@media(max-width:700px){
-  nav.top{background:rgba(10,3,8,.9);padding:10px 16px}
-  nav.top .nr{gap:12px}
-  body{font-size:16px}
-  .full{padding:84px 18px 48px}
-  .ch{padding:12vh 18px}
-  .title-card{padding-top:0}
-  .title-card>p:not(.role),.title-card .role{background:var(--panel);padding:12px 14px;margin:0;max-width:none}
-  .title-card .role{padding-bottom:0;margin-top:10px}
-  .title-card>p:not(.role){padding-top:8px;margin-bottom:18px}
-  .acts .btn{flex:1 1 auto;justify-content:center}
-  .ch-h{background:var(--panel);padding:16px 16px 18px;margin-bottom:0}
-  .ch-h+.prose,.ch-h+.ink{margin-top:0}
-  #ch3 .duel>div:first-child,#ch5>.inner>.prose{background:var(--panel);padding:0 16px 16px}
-  #ch3 .duel>div:first-child .ch-h{padding:16px 0 12px}
-  .num{font-size:64px}
-  .ink,.card{padding:16px}
-  .midq,.ch7 .q3{margin-top:8vh}
-  .scrim{padding:36px 8px}
-  .proj{margin-top:6vh}
-  .bintro{background:var(--panel)}.bintro .ch-h{background:none}.bintro .lede{padding:0 16px 16px!important}
-  .life{gap:10px}.life div{padding:14px}
-  footer{flex-direction:column}
-}
+
 </style>
 <div class="world" aria-hidden="true">
   <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
@@ -70,12 +48,12 @@ main{position:relative;z-index:1}
       <radialGradient id="mhalo"><stop offset="0" stop-color="#ffd9e8" stop-opacity=".7"/><stop offset="1" stop-color="#ffd9e8" stop-opacity="0"/></radialGradient>
     </defs>
     <g id="moon" opacity="0"><circle cx="360" cy="190" r="190" fill="url(#mhalo)"/><circle cx="360" cy="190" r="62" fill="#fdeef4"/></g>
-    <g id="sun"><circle cx="960" cy="390" r="440" fill="url(#halo)"/><circle cx="960" cy="390" r="215" style="fill:var(--sun)"/></g>
+    <g id="sunpos"><g id="sun"><circle cx="960" cy="390" r="440" fill="url(#halo)"/><circle cx="960" cy="390" r="215" style="fill:var(--sun)"/></g>
     <g id="clouds" style="fill:var(--cloud)">
       <rect x="690" y="452" width="430" height="34" rx="17"/><circle cx="742" cy="446" r="26"/><circle cx="790" cy="438" r="18"/>
       <rect x="900" y="300" width="400" height="28" rx="14"/><circle cx="1240" cy="292" r="24"/><circle cx="1200" cy="300" r="16"/>
       <rect x="780" y="540" width="330" height="24" rx="12"/><circle cx="1070" cy="534" r="20"/>
-    </g>
+    </g></g>
     <path style="fill:var(--far)" d="M0 650L130 600 270 655 430 560 570 630 730 585 900 660 1070 600 1240 645 1410 570 1600 625V900H0Z"/>
     <path style="fill:var(--mid)" d="M0 765Q300 700 560 742T1100 722T1600 705V900H0Z"/>
     <g style="fill:var(--ink);stroke:var(--ink)">
@@ -194,25 +172,35 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 <!-- CHAPTER ONE -->
 <section class="ch" id="ch1" aria-labelledby="h1x">
   <div class="inner">
+<div class="vm">
     <header class="ch-h"><span class="num" aria-hidden="true">一</span><p class="chap">Chapter one</p><h2 id="h1x">A student picks up the blade</h2></header>
     <div class="prose ink">
+      <p class="short">A friend's final-year project, a hands-free way to control a PC, pulled me in. Bag-of-words and TF-IDF hooked me. RAG and LLMs kept me.</p>
+      <div class="long">
       <p>In my final years at VIT, a friend was building his final-year project: an app that let you control a PC hands-free, by gesture, voice and chat. I joined in to help.</p>
       <p>Somewhere between bag-of-words and TF-IDF, I got hooked. I couldn't stop at the surface. I went deeper into embeddings and retrieval, found RAG, and kept going just as large language models arrived and changed everything.</p>
+      </div>
       <div class="facts"><span>B.Tech, CSE with AI and ML</span><span>VIT Chennai, 2019 to 2023</span><span>CGPA 8.24</span></div>
     </div>
+</div>
   </div>
 </section>
 
 <!-- CHAPTER TWO -->
 <section class="ch" id="ch2" aria-labelledby="h2x">
   <div class="inner">
+<div class="vm">
     <header class="ch-h"><span class="num" aria-hidden="true">二</span><p class="chap">Chapter two</p><h2 id="h2x">Years of practice in the dojo</h2></header>
     <div class="prose ink">
+      <p class="short">At Indium Software I turned geologists' static reports into 15 to 20+ interactive R apps, and learned to start from what the client needs.</p>
+      <div class="long">
       <p>I joined Indium Software in October 2023 as a graduate engineer trainee, on a project for a team of geologists. Their work lived in static reports.</p>
       <p>We digitised it. In R, those reports became 15 to 20+ interactive applications, packed with features and giving instant results, and it changed how the stratigraphers work every day.</p>
       <p>It was also where I learned to start with the client: understand the requirement, then build what the business actually needs. Everything I've built since points that way.</p>
+      </div>
       <div class="facts"><span>Graduate Engineer Trainee, Oct 2023</span><span>Junior Data Analyst, Oct 2024</span><span>Data Analyst, Jul 2025</span><span>AI Engineer, Nov 2026</span></div>
     </div>
+</div>
     <blockquote class="midq scrim"><p>A man cannot understand the art he is studying if he only looks for the end result without taking the time to delve deeply into the reasoning of the study.</p><cite>Miyamoto Musashi</cite></blockquote>
   </div>
 </section>
@@ -242,7 +230,7 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 .meter{height:8px;background:rgba(255,241,226,.15);margin:8px 0 10px}.meter i{display:block;height:100%;width:94%;background:var(--acc)}
 .st pre{margin:0 0 10px;font:13px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:#ffe2b8;background:rgba(0,0,0,.35);padding:12px}
 .checks{list-style:none;padding:0;margin:0 0 10px;font-size:15px}.checks li::before{content:"✓ ";color:var(--acc);font-weight:700}
-.fx .stack-st{position:relative;min-height:260px}
+.fx .stack-st{position:relative;min-height:230px}
 .fx .stack-st .st{position:absolute;inset:0 0 auto;margin:0;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;pointer-events:none}
 .fx .stack-st .st.on{opacity:1;transform:none;pointer-events:auto}
 .sample{font-size:12px;color:var(--mute);margin:10px 0 0}
@@ -255,8 +243,10 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
  <div class="ch3pin">
   <div class="inner duel">
     <div>
+<div class="vm">
       <header class="ch-h"><span class="num" aria-hidden="true">三</span><p class="chap">Chapter three</p><h2 id="h3x">An opponent that says whatever it wants</h2></header>
-      <div class="prose"><p>Language models are brilliant and unreliable. Even with perfect prompting, you can't guarantee what comes back. Keeping free-text answers consistent, and free of hallucination, is the hardest fight I know. These are the five cuts I rely on, in the order they run.</p></div>
+      <div class="prose"><p class="short">Language models are brilliant and unreliable. Five cuts, in the order they run, keep their answers honest. Tap to make each one.</p><p class="long">Language models are brilliant and unreliable. Even with perfect prompting, you can't guarantee what comes back. Keeping free-text answers consistent, and free of hallucination, is the hardest fight I know. These are the five cuts I rely on, in the order they run.</p></div>
+</div>
       <ol class="kata" id="kata">
         <li><b>Chunking</b><span>Split documents so the right passage can be found</span></li>
         <li><b>Grounding with citations</b><span>Answer only from retrieved sources, and name them</span></li>
@@ -281,7 +271,8 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
           <div class="st"><span class="tag">Cut 5: judged</span><p class="ans">Full-time employees get 18 days of paid leave a year <sup>[1]</sup>.</p><div class="meter"><i></i></div><p class="note">Judge: faithful to sources 0.94, above the 0.8 bar. Sent to the employee.</p></div>
         </div>
       </div>
-      <p class="sample">Illustrative example. Scroll to make each cut.</p>
+      <div class="cutbtns"><button class="btn gold" id="nextcut" type="button">Make cut 1: chunking</button><button class="btn" id="resetcut" type="button" hidden>Start over</button></div>
+      <p class="sample">Illustrative example. <span class="dk">Scroll to make each cut.</span></p>
     </div>
   </div>
  </div>
@@ -317,10 +308,10 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
   <header class="ch-h"><span class="num" aria-hidden="true">四</span><p class="chap">Chapter four</p><h2 id="h4x">Four battles, four wins</h2></header>
   <p class="lede" style="padding:0">In order, the systems I took on at Indium Software, first as a Data Analyst and, since November 2026, as an AI Engineer.</p>
     </div>
-    <article class="battle"><time>Battle one, Feb to Jun 2026</time><h3>IndieGenie, the HR policy bot</h3><p class="big">10% to 90%</p><p class="cap">answer accuracy</p><p>I inherited a company chatbot that answered policy questions correctly about one time in ten. I rebuilt how it retrieves and cites, until it got nine in ten right.</p><ul><li>Better retrieval for complex policy questions</li><li>Accurate citations, deployed company-wide on Microsoft Teams</li></ul></article>
-    <article class="battle"><time>Battle two, from Jun 2026</time><h3>The pharmaceutical Gen AI platform</h3><p class="big">40 min to 2 min</p><p class="cap">processing time, a 95% cut</p><p>A production AI system had been stuck for more than six months. I learned the codebase, owned the AI backend, and shipped it with zero production issues.</p><ul><li>APIs extract and validate 50+ drug-data fields, grounded in Google Search with cited sources</li><li>80M+ records migrated between BigQuery and PostgreSQL</li><li>Worked with the client and the Mendix UI team</li></ul></article>
-    <article class="battle"><time>Battle three, from Jul 2026</time><h3>The HR feedback platform</h3><p class="big">6,000+</p><p class="cap">users across 10+ countries, live</p><p>I built it alone, from the first line of code to deployment: a 360-degree feedback platform that gathers reviews from colleagues, generates ratings, and gives admins and managers analytics dashboards.</p><ul><li>Zero production bugs to date</li><li>React frontend, Python backend, on Linux</li></ul></article>
-    <article class="battle wide"><time>Battle four</time><h3>Pharma Programme Intelligence Cockpit</h3><p class="big">One view</p><p class="cap">of every product in development, for pharma leadership</p><p>I designed and built an AI-assisted app that shows a leader, at a glance, whether each product is on track and, if not, why.</p><ul><li>Milestone timelines that mark each delay and the reason behind it</li><li>A rules-based readiness engine that flags materials that could hold up a batch, forecasts when each will be ready, and runs what-if scenarios</li><li>A budget dashboard that tracks spend against plan</li><li>AI writes the executive summaries, delay themes and budget commentary. Every figure is checked against the source data, with rules-based wording as the fallback</li><li>Summaries are written in the background and stored in Postgres, and rewritten only when their data changes, so pages stay fast for many users</li></ul><div class="facts"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>BigQuery</span><span>PostgreSQL</span><span>Clerk</span></div></article>
+    <article class="battle"><time>Battle one, Feb to Jun 2026</time><h3>IndieGenie, the HR policy bot</h3><p class="big"><span class="nb">10%</span> <span class="nb">to 90%</span></p><p class="cap">answer accuracy</p><div class="long"><p>I inherited a company chatbot that answered policy questions correctly about one time in ten. I rebuilt how it retrieves and cites, until it got nine in ten right.</p><ul><li>Better retrieval for complex policy questions</li><li>Accurate citations, deployed company-wide on Microsoft Teams</li></ul></div></article>
+    <article class="battle"><time>Battle two, from Jun 2026</time><h3>The pharmaceutical Gen AI platform</h3><p class="big"><span class="nb">40 min</span> <span class="nb">to 2 min</span></p><p class="cap">processing time, a 95% cut</p><div class="long"><p>A production AI system had been stuck for more than six months. I learned the codebase, owned the AI backend, and shipped it with zero production issues.</p><ul><li>APIs extract and validate 50+ drug-data fields, grounded in Google Search with cited sources</li><li>80M+ records migrated between BigQuery and PostgreSQL</li><li>Worked with the client and the Mendix UI team</li></ul></div></article>
+    <article class="battle"><time>Battle three, from Jul 2026</time><h3>The HR feedback platform</h3><p class="big">6,000+</p><p class="cap">users across 10+ countries, live</p><div class="long"><p>I built it alone, from the first line of code to deployment: a 360-degree feedback platform that gathers reviews from colleagues, generates ratings, and gives admins and managers analytics dashboards.</p><ul><li>Zero production bugs to date</li><li>React frontend, Python backend, on Linux</li></ul></div></article>
+    <article class="battle wide"><time>Battle four</time><h3>Pharma Programme Intelligence Cockpit</h3><p class="big">One view</p><p class="cap">of every product in development, for pharma leadership</p><div class="long"><p>I designed and built an AI-assisted app that shows a leader, at a glance, whether each product is on track and, if not, why.</p><ul><li>Milestone timelines that mark each delay and the reason behind it</li><li>A rules-based readiness engine that flags materials that could hold up a batch, forecasts when each will be ready, and runs what-if scenarios</li><li>A budget dashboard that tracks spend against plan</li><li>AI writes the executive summaries, delay themes and budget commentary. Every figure is checked against the source data, with rules-based wording as the fallback</li><li>Summaries are written in the background and stored in Postgres, and rewritten only when their data changes, so pages stay fast for many users</li></ul><div class="facts"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>BigQuery</span><span>PostgreSQL</span><span>Clerk</span></div></div></article>
    </div>
   </div>
  </div>
@@ -359,24 +350,26 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 </style>
 <section class="ch" id="ch5" aria-labelledby="h5x">
   <div class="inner">
+<div class="vm">
     <header class="ch-h"><span class="num" aria-hidden="true">五</span><p class="chap">Chapter five</p><h2 id="h5x">Blades of his own making</h2></header>
     <div class="prose"><p>Outside the day job, I forge my own. Two projects, both built to be trusted by people who can't afford a wrong answer.</p></div>
+</div>
 
     <div class="proj" id="ekc">
       <div class="ink">
         <span class="medal">Bronze, Nasscom AI Code Sarathi Hackathon 2026</span>
         <h3>Enterprise Copilot</h3>
         <p class="intro">Every company runs on documents nobody can find: policies, runbooks and tickets spread across drives and wikis. People lose hours searching, and a plain chatbot either makes things up or shows them files they shouldn't see. So we built Enterprise Copilot.</p>
-        <p class="what">Ask the company's documents a question and get a cited answer, from only what your department may see.</p>
-        <p class="label">Chosen from 401 teams across several evaluation rounds. Built with my team, Core i7.</p>
-        <ul class="pts">
+        <p class="what long">Ask the company's documents a question and get a cited answer, from only what your department may see.</p>
+        <p class="label long">Chosen from 401 teams across several evaluation rounds. Built with my team, Core i7.</p>
+        <div class="long"><ul class="pts">
           <li>A 9-step ingest: text and image extraction, image descriptions, classification into 17 departments, chunking, embedding and indexing</li>
           <li>Role-based access filters retrieval by department before anything is ranked</li>
           <li>About 13k lines of FastAPI, 46 REST endpoints, a React frontend and about 120 automated tests</li>
         </ul>
-        <div class="facts"><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Qdrant</span><span>Redis</span><span>BGE-small</span><span>MiniLM reranker</span><span>Gemini</span><span>GKE</span></div>
+        <div class="facts"><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Qdrant</span><span>Redis</span><span>BGE-small</span><span>MiniLM reranker</span><span>Gemini</span><span>GKE</span></div></div>
       </div>
-      <div class="card">
+      <div class="card pcard">
         <div class="query"><small class="label">Sample question</small><br>What's the laptop refresh policy for contractors?</div>
         <ol class="pipe" id="pipe">
           <li>Understand the query<span>Intent, entities and department</span></li>
@@ -396,17 +389,17 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
         <p class="label">Prototype</p>
         <h3>Manu</h3>
         <p class="intro">On a factory floor, workers wear gloves and their hands are covered in grease. They can't type, and they can't search a thick manual while a machine is down. So we built Manu. They just speak.</p>
-        <p class="what">A voice-first helper for manufacturing workers.</p>
-        <p>A worker describes a machine fault in English, Hindi, Tamil, Hinglish or Tanglish. Manu finds the approved procedure and walks through it out loud, one step at a time.</p>
-        <ul class="pts">
+        <p class="what long">A voice-first helper for manufacturing workers.</p>
+        <p class="long">A worker describes a machine fault in English, Hindi, Tamil, Hinglish or Tanglish. Manu finds the approved procedure and walks through it out loud, one step at a time.</p>
+        <div class="long"><ul class="pts">
           <li>Lockout steps wait for a clear spoken yes before going on</li>
           <li>Work orders are read back before they're raised, and every action is audited</li>
           <li>On-device wake word, plus tap or a Bluetooth button for noisy floors</li>
           <li>Works offline from the 50 most-used procedures and syncs when it reconnects</li>
         </ul>
-        <div class="facts"><span>Gemini Live</span><span>FastAPI WebSockets</span><span>PyMuPDF</span><span>openWakeWord</span><span>Service worker</span></div>
+        <div class="facts"><span>Gemini Live</span><span>FastAPI WebSockets</span><span>PyMuPDF</span><span>openWakeWord</span><span>Service worker</span></div></div>
       </div>
-      <div class="card">
+      <div class="card pcard">
         <div class="demo">
           <div><div class="orb" id="orb" data-s="listen"><b></b></div><p class="orb-st" id="orbst">Listening</p></div>
           <ol class="convo" id="convo">
@@ -431,7 +424,7 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 <style>
 .arms{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .arms div{padding:12px 0;border-top:1px solid rgba(255,241,226,.14)}
-.arms dt{font:700 17px var(--m)}.arms dd{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.arms dt{font:700 17px var(--m)}.arms dd{margin:2px 0 0;font-size:15px;color:var(--mute)}.arms dd span:not(:last-child)::after{content:", "}
 @media(max-width:760px){.arms{grid-template-columns:minmax(0,1fr)}}
 </style>
 
@@ -446,12 +439,18 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 </style>
 <section class="ch" id="ch6" aria-labelledby="h6x" style="padding-top:30vh">
   <div class="inner">
+<div class="vm">
     <header class="ch-h"><span class="num" aria-hidden="true">六</span><p class="chap">Chapter six</p><h2 id="h6x">The pen is mightier than the sword</h2></header>
     <div class="prose ink">
+      <p class="short">Off the battlefield, I write. I also play badminton and music, sketch, take photos, and read about knowing yourself. And I love pens and watches.</p>
+      <div class="long">
       <p>Off the battlefield, I write. Words were my first tool for making sense of things, long before code.</p>
       <p>When the sun goes down, you'll find me on a badminton court or at a different kind of keyboard, playing music. I sketch, take photos, and read books and blogs about life, emotions and knowing yourself.</p>
       <p>And I'm hopelessly in love with pens and watches, and the craft that goes into them.</p>
+      </div>
+      
     </div>
+</div>
     <div class="life" id="life"></div>
   </div>
 </section>
@@ -475,10 +474,11 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
     <blockquote class="q3 scrim"><p>Fixation is the way to death. Fluidity is the way to life.</p><cite>Miyamoto Musashi</cite></blockquote>
     <div class="road">
       <div>
+<div class="vm">
         <header class="ch-h"><span class="num" aria-hidden="true">七</span><p class="chap">Chapter seven</p><h2 id="h7x">The road ahead</h2></header>
         <div class="prose ink">
-          <p>I don't want to only build what I'm asked to build. I want to understand the business problem first, then design the AI solution that moves it, and measure the impact.</p>
-          <p>If your team needs an engineer who thinks about impact before code, write to me, or download my resume.</p>
+          <p class="desk">I don't want to only build what I'm asked to build. I want to understand the business problem first, then design the AI solution that moves it, and measure the impact.</p>
+          <p>I want to solve business problems, not just tickets. If your team needs an engineer who thinks about impact before code, write to me.</p>
           <a class="mail" href="mailto:sharansenthilkumar17@gmail.com">sharansenthilkumar17@gmail.com</a>
           <div class="contact">
             <button class="btn gold" id="copy" type="button">Copy email</button>
@@ -488,6 +488,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
           <p class="toast" id="toast" role="status"></p>
           <p style="margin:0;font-size:15px;color:var(--mute)">Madurai, Tamil Nadu, India</p>
         </div>
+</div>
       </div>
     </div>
     <footer><span>Sharan S, AI engineer. <a href="https://www.linkedin.com/in/sharan-s/" target="_blank" rel="noopener">LinkedIn</a></span><span>Quotes from Miyamoto Musashi, The Book of Five Rings.</span></footer>
@@ -495,6 +496,85 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
 </section>
 </main>
 
+<style>
+@media(min-width:701px){.short,.more,.cutbtns{display:none!important}}
+@media(max-width:700px){
+  /* phone: light layout. Text sits on soft fades, not boxes; one idea per screen; values in rows. */
+  body{font-size:15.5px;line-height:1.6}
+  nav.top{background:linear-gradient(rgba(10,3,8,.92),rgba(10,3,8,.6) 70%,rgba(10,3,8,0));padding:12px 18px 18px}
+  nav.top .nr .li{display:none}nav.top .btn{min-height:38px;font-size:13px;padding:0 14px}
+  .full{padding:84px 22px 40px}
+  #title{min-height:100svh}
+  .title-card{padding-top:6px}
+  .title-card h1{font-size:60px}
+  .title-card .role{font-size:18px;margin:8px 0 6px}
+  .title-card p{font-size:15px;margin-bottom:18px;max-width:28ch;text-shadow:0 1px 3px rgba(30,0,4,.9)}
+  .acts{gap:10px}.acts .btn{min-height:42px;padding:0 16px;font-size:14px}.acts .btn:last-child{display:none}
+  .long,.desk{display:none}.open .long{display:block}
+  .acts .btn:not(.gold){background:rgba(10,3,7,.55)}
+  .more{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 14px var(--g);cursor:pointer}
+  /* every chapter: scenery on top, words low on the screen */
+  .ch{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:40svh 0 6svh}
+  .ch>.inner,.ch .ch3pin,.ch .inner.duel,.ch4pin{width:100%}
+  .vm,.bintro,.battles,.proj .ink,#armoury,#life,.road .ink{background:linear-gradient(rgba(10,3,7,0),rgba(10,3,7,.8) 44px,rgba(10,3,7,.8) calc(100% - 44px),rgba(10,3,7,0));padding:44px 22px}
+  .ink,.prose,.ch-h,.vm .ink{background:none;padding:0;max-width:none}
+  .ch-h{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;margin:0 0 10px}
+  .num{font-size:30px;margin:0;line-height:1}
+  .chap{font-size:13px;margin:0;text-shadow:none}
+  .ch-h h2{grid-column:1/-1;font-size:25px;line-height:1.2;margin-top:8px;text-shadow:none}
+  .prose p.short{margin:0}
+  .facts{display:none}.open .facts{display:flex}
+  .midq{margin:34svh 0 0}.midq p{font-size:21px;line-height:1.4}.scrim{padding:32px 22px}.scrim::before{inset:0}
+  /* chapter three */
+  #ch3 .duel{display:block}#ch3 .kata{display:none}
+  #ch3 .card{margin:0 22px;padding:16px}.fx .stack-st{min-height:170px}
+  .card .q{font-size:14px;margin-bottom:10px}.st p.ans{font-size:16px}.st pre{font-size:12px}
+  #ch3 .duel>div:last-child{padding-bottom:6px}
+  .cutbtns{display:flex;gap:10px;margin:12px 22px 0;flex-wrap:wrap}.cutbtns .btn{min-height:44px;font-size:14px;padding:0 14px}
+  .sample{margin:8px 22px 0;text-shadow:0 1px 3px rgba(20,0,4,.95)}.dk{display:none}
+  /* chapter four: a ledger, value left, battle right */
+  .fx .battles,.battles{flex-direction:column;gap:0!important;width:auto!important;padding:8px 22px 44px!important}
+  .bintro{width:auto!important;padding-bottom:8px}
+  .bintro .ch-h{padding:0!important}.bintro .lede{padding:0!important;font-size:15px!important;margin:0!important;color:var(--mute)}
+  .battle,.battle.wide{width:auto!important;max-width:none!important;background:none;border:0;border-top:1px solid rgba(255,241,226,.16);padding:16px 0;display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:16px;align-items:start}
+  .battle:first-child{border-top:0}
+  .battle .big{grid-column:1;grid-row:1/span 3;font-size:21px;line-height:1.15;margin:2px 0 0}.battle .big .nb{display:block;white-space:nowrap}
+  .battle time{grid-column:2;font-size:12px}
+  .battle h3{grid-column:2;font-size:18px;line-height:1.25;margin:2px 0 0}
+  .battle .cap{display:none}
+  .battle .more{grid-column:2;min-height:36px}
+  .battle .long{grid-column:1/-1;margin-top:6px}
+  .battle p,.battle li{font-size:14.5px}
+  /* chapter five: projects as two short stories */
+  .proj{display:block;margin-top:26svh}
+  .proj h3{font-size:30px;margin:10px 0 8px}
+  .medal{font-size:12px;padding:4px 10px}
+  .intro{font-size:15.5px;margin:0;border:0;padding:0;font-family:var(--g)}
+  .pcard{display:none;margin:8px 22px 0}.open .pcard{display:block}
+  .proj ul.pts{font-size:14.5px}
+  #armoury{margin-top:26svh!important}
+  #armoury h3{font-size:24px!important}#armoury .label{margin-bottom:10px!important}
+  .arms{display:block}.arms div{padding:10px 0;border-top:1px solid rgba(255,241,226,.12)}
+  .arms dt{font:700 12px var(--g);color:var(--acc);margin-bottom:6px}
+  .arms dd{display:flex;flex-wrap:wrap;gap:6px}
+  .arms dd span{font-size:12.5px;padding:3px 9px;border:1px solid rgba(255,241,226,.22);color:var(--txt)}
+  .arms dd span::after{content:none!important}
+  .open .arms div.long{display:block}
+  /* chapter six: icons in a quiet row */
+  #ch6{padding-top:40svh!important}
+  #life.life{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px;margin-top:0;padding-top:20px}
+  #life.life div{background:none;padding:0;text-align:center}
+  #life svg{width:26px;height:26px;margin:0 auto 6px;stroke-width:1.4}
+  #life b{font:500 12px var(--g)}#life span{display:none}
+  /* chapter seven */
+  #ch7{padding-top:24svh!important}
+  .ch7 .q3{margin:0 0 30svh}.ch7 .q3 p{font-size:26px}
+  .road{max-width:none}
+  .mail{font-size:17px}
+  .contact{gap:10px;margin:18px 0 6px}.contact .btn{min-height:44px;font-size:14px}
+  footer{flex-direction:column;margin:8svh 22px 0;gap:4px}
+}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -516,7 +596,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
     ['Certification','Databricks Data Engineer Associate'],
     ['Awards','Bronze at Nasscom AI Code Sarathi 2026, Learners Award and Spot Award at Indium Software']
   ];
-  $('#arms').innerHTML = arms.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('#arms').innerHTML = arms.map(([k, v], i) => `<div${i > 4 ? ' class="long"' : ''}><dt>${k}</dt><dd>${v.split(', ').map(x => `<span>${x}</span>`).join('')}</dd></div>`).join('');
 
   const life = [
     ['Writing','Where I think out loud', '<path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8M16 22h16M16 28h16M16 34h10"/>'],
@@ -599,14 +679,37 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   };
   draw();
 
+  // ---------- phones: short text first, details on request, tap-through demo
+  const phone = matchMedia('(max-width:700px)').matches;
+  const refresh = () => window.ScrollTrigger && ScrollTrigger.refresh();
+  const addMore = (box, label, less) => {
+    if (!box.querySelector('.long, .pcard')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'more'; b.textContent = label; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => { const o = box.classList.toggle('open'); b.textContent = o ? less : label; b.setAttribute('aria-expanded', o); refresh(); });
+    return b;
+  };
+  $$('.prose.ink, #ch3 .prose').forEach(p => { const b = addMore(p.closest('.prose'), 'Read more', 'Show less'); if (b) p.appendChild(b); });
+  $$('.battle').forEach(c => { const b = addMore(c, 'Details', 'Hide details'); if (b) c.querySelector('.cap').after(b); });
+  { const b = addMore($('#armoury'), 'Proofs of concept, awards and more', 'Show less'); if (b) $('#armoury').appendChild(b); }
+  $$('.proj').forEach(pr => { const b = addMore(pr, 'How it works', 'Hide details'); if (b) pr.querySelector('.ink').appendChild(b); });
+  if (phone) $('#sunpos').setAttribute('transform', 'translate(0 170)');
+  const cutNames = ['chunking', 'grounding', 'structured output', 'validators', 'LLM as judge'];
+  let cutAt = 0;
+  const setCutBtn = () => { $('#nextcut').hidden = cutAt >= 5; $('#resetcut').hidden = cutAt === 0;
+    if (cutAt < 5) $('#nextcut').textContent = `Make cut ${cutAt + 1}: ${cutNames[cutAt]}`; };
+  $('#nextcut').addEventListener('click', () => { cutAt = Math.min(5, cutAt + 1); showCut(cutAt); setCutBtn(); });
+  $('#resetcut').addEventListener('click', () => { cutAt = 0; showCut(0); setCutBtn(); });
+  if (phone) { showConvo(5); showPipe(8); }
+
   if (!fx) { showCut(5); showConvo(5); showPipe(8); states.forEach(s => s.classList.add('on')); return; }
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const root = document.documentElement;
 
   // smooth scroll
   let lenis = null;
-  if (window.Lenis) {
+  if (window.Lenis && matchMedia('(pointer: fine)').matches) {
     lenis = new Lenis({ lerp: .085 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
@@ -632,20 +735,20 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
     .to('#q1', { opacity: 0, y: -60, ease: 'none' }, 0)
     .from('#sun', { y: 140, ease: 'none' }, 0)
     .from('#ronin', { opacity: 0, y: 30, ease: 'none' }, .4);
-  gsap.from('.title-card > *', { opacity: 0, y: 40, stagger: .08, scrollTrigger: { trigger: '#title', start: 'top 70%', end: 'top 10%', scrub: 1 } });
+  if (!phone) gsap.from('.title-card > *', { opacity: 0, y: 40, stagger: .08, scrollTrigger: { trigger: '#title', start: 'top 70%', end: 'top 10%', scrub: 1 } });
 
   const wide = innerWidth > 860;
 
   // CHAPTER THREE: five cuts
-  showCut(0);
-  ScrollTrigger.create(wide
-    ? { trigger: '#ch3', start: 'top top', end: '+=220%', pin: '.ch3pin', scrub: true, onUpdate: s => showCut(Math.min(5, Math.floor(s.progress * 6))) }
+  showCut(0); setCutBtn();
+  if (!phone) ScrollTrigger.create(wide
+    ? { trigger: '.ch3pin', start: 'top top', end: '+=220%', pin: '.ch3pin', scrub: true, onUpdate: s => showCut(Math.min(5, Math.floor(s.progress * 6))) }
     : { trigger: '#duelcard', start: 'top 75%', end: 'bottom 20%', scrub: true, onUpdate: s => showCut(Math.min(5, Math.floor(s.progress * 6))) });
 
   // CHAPTER FOUR: battles move sideways
   const row = $('.battles');
   const dist = () => Math.max(0, row.scrollWidth - innerWidth);
-  if (wide) gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#ch4', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: '.ch4pin', invalidateOnRefresh: true } });
+  if (wide) gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.ch4pin', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: '.ch4pin', invalidateOnRefresh: true } });
 
   // THE SKY: dusk -> twilight -> sakura night
   const tw = { '--s1': '#2a0c2c', '--s2': '#6b1c40', '--s3': '#c5476a', '--sun': '#f4a98f', '--cloud': '#7a2348', '--far': '#3c1332', '--mid': '#250b22', '--ink': '#0e0510', '--panel': 'rgba(18,6,18,.84)' };
@@ -664,16 +767,16 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
     .to('#moon', { opacity: 1, ease: 'none' }, .5);
 
   // chapter headings: a slash wipe once each
-  $$('.ch-h').forEach(h => gsap.from(h.children, { clipPath: 'inset(0 100% 0 0)', opacity: 0, x: -20, stagger: .1, duration: 1.1, ease: 'power3.out',
+  if (!phone) $$('.ch-h').forEach(h => gsap.from(h.children, { clipPath: 'inset(0 100% 0 0)', opacity: 0, x: -20, stagger: .1, duration: 1.1, ease: 'power3.out',
     scrollTrigger: { trigger: h, start: 'top 82%' } }));
 
   // CHAPTER FIVE: demos play with scroll
-  showPipe(0); showConvo(1);
+  if (!phone) { showPipe(0); showConvo(1);
   ScrollTrigger.create({ trigger: '#pipe', start: 'top 80%', end: 'bottom 30%', scrub: true, onUpdate: s => showPipe(Math.min(8, Math.floor(s.progress * 9))) });
-  ScrollTrigger.create({ trigger: '#convo', start: 'top 80%', end: 'bottom 30%', scrub: true, onUpdate: s => showConvo(Math.min(5, 1 + Math.floor(s.progress * 5))) });
+  ScrollTrigger.create({ trigger: '#convo', start: 'top 80%', end: 'bottom 30%', scrub: true, onUpdate: s => showConvo(Math.min(5, 1 + Math.floor(s.progress * 5))) }); }
 
   // CHAPTER SEVEN: the closing quote and the seal
-  gsap.from('.q3 p', { opacity: 0, y: 30, filter: 'blur(8px)', scrollTrigger: { trigger: '.q3', start: 'top 85%', end: 'top 40%', scrub: 1 } });
+  if (!phone) gsap.from('.q3 p', { opacity: 0, y: 30, filter: 'blur(8px)', scrollTrigger: { trigger: '.q3', start: 'top 85%', end: 'top 40%', scrub: 1 } });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

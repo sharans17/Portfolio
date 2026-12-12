@@ -349,7 +349,7 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 .convo li small{display:block;font-size:12px;color:var(--mute)}
 .convo li.g{border-left-color:#ff5a45;background:rgba(255,90,69,.14)}.convo li.d{border-left-color:#7fe0b8}
 .fx .convo li.hide{opacity:0;transform:translateY(8px)}
-.manu-live iframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:transparent}
+.manu-live .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#050706;border:1px solid rgba(255,241,226,.16)}.manu-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.manu-live .sample a{color:var(--acc)}
 @media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.demo{grid-template-columns:minmax(0,1fr)}.orb{margin:0 auto}}
 </style>
@@ -406,9 +406,9 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
         <div class="facts"><span>Gemini Live</span><span>FastAPI WebSockets</span><span>PyMuPDF</span><span>openWakeWord</span><span>Service worker</span></div></div>
         <p class="proofs"><a href="https://lnkd.in/p/gcQRCwqf" target="_blank" rel="noopener">Manu on LinkedIn</a><a href="https://github.com/Rajashree2002/Voice-Powered-Enterprise-Knowledge-Decision-Agent" target="_blank" rel="noopener">Code on GitHub (team repo)</a></p>
       </div>
-      <div class="pcard manu-live">
-        <iframe id="manuframe" src="manu/index.html" title="Manu, the live voice interface" loading="lazy"></iframe>
-        <p class="sample">The real Manu interface. It plays a full turn when you reach it, or pick a state.</p>
+      <div class="manu-live">
+        <div class="vid"><iframe src="https://drive.google.com/file/d/1z8GlG90VxHx_JQJ929SP59wrCu8YcfQi/preview" title="Manu demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+        <p class="sample">Manu demo video. <a href="https://drive.google.com/file/d/1z8GlG90VxHx_JQJ929SP59wrCu8YcfQi/view" target="_blank" rel="noopener">Open it on Google Drive</a> if it doesn't play here.</p>
       </div>
     </div>
 
@@ -552,6 +552,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   .proj .proofs{font-size:13.5px}
   .intro{font-size:15.5px;margin:0;border:0;padding:0;font-family:var(--g)}
   .pcard{display:none;margin:8px 22px 0}.open .pcard{display:block}
+  .manu-live{margin:10px 22px 0}
   .proj ul.pts{font-size:14.5px}
   #armoury{margin-top:26svh!important}
   #armoury h3{font-size:24px!important}#armoury .label{margin-bottom:10px!important}
@@ -634,9 +635,6 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   for (let i = 0; i < 150; i++) { const x = 860 + rnd() * 720, y = 818 + rnd() * 30;
     ground += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(2 + rnd() * 3).toFixed(1)}" ry="${(1 + rnd() * 1.5).toFixed(1)}" fill="${['#f6a9c8', '#ffd4e3', '#e57fa8'][i % 3]}" opacity="${(.5 + rnd() * .5).toFixed(2)}"/>`; }
   $('#bloomBack').innerHTML = back; $('#bloom').innerHTML = front; $('#ground').innerHTML = ground;
-
-  // Manu frame sizes itself
-  addEventListener('message', e => { const h = e.data && e.data.manuHeight; const f = $('#manuframe'), px = Math.ceil(h) + 'px'; if (h && f.style.height !== px) { f.style.height = px; if (window.ScrollTrigger) ScrollTrigger.refresh(); } });
 
   // copy + resume
   $('#copy').addEventListener('click', async () => {

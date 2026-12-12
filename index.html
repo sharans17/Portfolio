@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharan S, AI engineer</title>
 <meta name="claude:search" content="A story-driven samurai portfolio for a AI engineer. It opens on a Musashi quote, then a lone ronin under a red dusk sky and a giant gold sun, and the sky turns to a cherry-blossom night as you scroll through seven chapters of his career, projects and life. It has scroll-driven scenes, a live demo of taming an LLM answer, falling petals and a name seal at the end.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239c1a20'/%3E%3Cpath d='M4 41L32 13L60 41Q32 50 4 41Z' fill='%23ecc57c'/%3E%3Cpath d='M32 13L18 44M32 13L25 46M32 13V47M32 13L39 46M32 13L46 44' stroke='%23b9873b' stroke-width='1.6'/%3E%3Cpath d='M4 41Q32 50 60 41' fill='none' stroke='%237a5420' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='13' r='3' fill='%237a5420'/%3E%3Cpath d='M22 46Q26 56 32 58Q38 56 42 46' fill='none' stroke='%232a0a0c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
@@ -308,10 +309,10 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
   <header class="ch-h"><span class="num" aria-hidden="true">四</span><p class="chap">Chapter four</p><h2 id="h4x">Four battles, four wins</h2></header>
   <p class="lede" style="padding:0">In order, the systems I took on at Indium Software, first as a Data Analyst and, since November 2026, as an AI Engineer.</p>
     </div>
-    <article class="battle"><time>Battle one, Feb to Jun 2026</time><h3>IndieGenie, the HR policy bot</h3><p class="big"><span class="nb">10%</span> <span class="nb">to 90%</span></p><p class="cap">answer accuracy</p><div class="long"><p>I inherited a company chatbot that answered policy questions correctly about one time in ten. I rebuilt how it retrieves and cites, until it got nine in ten right.</p><ul><li>Better retrieval for complex policy questions</li><li>Accurate citations, deployed company-wide on Microsoft Teams</li></ul></div></article>
-    <article class="battle"><time>Battle two, from Jun 2026</time><h3>The pharmaceutical Gen AI platform</h3><p class="big"><span class="nb">40 min</span> <span class="nb">to 2 min</span></p><p class="cap">processing time, a 95% cut</p><div class="long"><p>A production AI system had been stuck for more than six months. I learned the codebase, owned the AI backend, and shipped it with zero production issues.</p><ul><li>APIs extract and validate 50+ drug-data fields, grounded in Google Search with cited sources</li><li>80M+ records migrated between BigQuery and PostgreSQL</li><li>Worked with the client and the Mendix UI team</li></ul></div></article>
-    <article class="battle"><time>Battle three, from Jul 2026</time><h3>The HR feedback platform</h3><p class="big">6,000+</p><p class="cap">users across 10+ countries, live</p><div class="long"><p>I built it alone, from the first line of code to deployment: a 360-degree feedback platform that gathers reviews from colleagues, generates ratings, and gives admins and managers analytics dashboards.</p><ul><li>Zero production bugs to date</li><li>React frontend, Python backend, on Linux</li></ul></div></article>
-    <article class="battle wide"><time>Battle four</time><h3>Pharma Programme Intelligence Cockpit</h3><p class="big">One view</p><p class="cap">of every product in development, for pharma leadership</p><div class="long"><p>I designed and built an AI-assisted app that shows a leader, at a glance, whether each product is on track and, if not, why.</p><ul><li>Milestone timelines that mark each delay and the reason behind it</li><li>A rules-based readiness engine that flags materials that could hold up a batch, forecasts when each will be ready, and runs what-if scenarios</li><li>A budget dashboard that tracks spend against plan</li><li>AI writes the executive summaries, delay themes and budget commentary. Every figure is checked against the source data, with rules-based wording as the fallback</li><li>Summaries are written in the background and stored in Postgres, and rewritten only when their data changes, so pages stay fast for many users</li></ul><div class="facts"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>BigQuery</span><span>PostgreSQL</span><span>Clerk</span></div></div></article>
+    <article class="battle"><time>Battle one, Feb to Jun 2026</time><h3>IndieGenie, the HR policy bot</h3><p class="big"><span class="nb">10%</span> <span class="nb">to 90%</span></p><p class="cap">answer accuracy</p><p class="how">Checked by the HR team in UAT, on 30 to 40 real policy questions.</p><div class="long"><p>I inherited a company chatbot that answered policy questions correctly about one time in ten. I rebuilt how it retrieves and cites, until it got nine in ten right.</p><ul><li>Better retrieval for complex policy questions</li><li>Accurate citations, deployed company-wide on Microsoft Teams</li></ul></div></article>
+    <article class="battle"><time>Battle two, from Jun 2026</time><h3>The pharmaceutical Gen AI platform</h3><p class="big">95%</p><p class="cap">less time per record than doing it by hand</p><p class="how">By hand it takes 40+ minutes to search, check and fill 50+ fields. On the platform, about 2.</p><div class="long"><p>A production AI system had been stuck for more than six months. I learned the codebase, owned the AI backend, and shipped it with zero production issues.</p><ul><li>APIs fetch from the database, call the LLM asynchronously and validate all 50+ drug-data fields, with Google Search grounding and cited sources</li><li>80M+ records migrated between BigQuery and PostgreSQL</li><li>Worked with the client and the Mendix UI team</li></ul></div></article>
+    <article class="battle"><time>Battle three, from Jul 2026</time><h3>The HR feedback platform</h3><p class="big">6,000+</p><p class="cap">users across 10+ countries, live</p><p class="how">Live in production. No bugs reported so far.</p><div class="long"><p>I built it alone, from the first line of code to deployment: a 360-degree feedback platform that gathers reviews from colleagues, generates ratings, and gives admins and managers analytics dashboards.</p><ul><li>React frontend, Python backend, on Linux</li><li>Cuts manual HR review time</li></ul></div></article>
+    <article class="battle wide"><time>Battle four, in UAT since Nov 2026</time><h3>Pharma Programme Intelligence Cockpit</h3><p class="big">One view</p><p class="cap">of every product in development, for pharma leadership</p><div class="long"><p>I designed and built an AI-assisted app that shows a leader, at a glance, whether each product is on track and, if not, why.</p><ul><li>Milestone timelines that mark each delay and the reason behind it</li><li>A rules-based readiness engine that flags materials that could hold up a batch, forecasts when each will be ready, and runs what-if scenarios</li><li>A budget dashboard that tracks spend against plan</li><li>AI writes the executive summaries, delay themes and budget commentary. Every figure is checked against the source data, with rules-based wording as the fallback</li><li>Summaries are written in the background and stored in Postgres, and rewritten only when their data changes, so pages stay fast for many users</li></ul><div class="facts"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>BigQuery</span><span>PostgreSQL</span><span>Clerk</span></div></div></article>
    </div>
   </div>
  </div>
@@ -325,6 +326,9 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 .proj ul.pts{padding-left:18px;margin:12px 0 16px;font-size:15px}.proj ul.pts li+li{margin-top:5px}
 .medal{display:inline-flex;align-items:center;gap:10px;font:700 15px var(--g);color:var(--ink);background:var(--acc);padding:6px 14px}
 .label{font-size:14px;color:var(--mute);margin:0}
+.how{font-size:13px;line-height:1.45;color:var(--mute);margin:0 0 12px;max-width:44ch}
+.proofs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px}
+.proofs a{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;min-height:32px;display:inline-flex;align-items:center}
 .intro{font:500 clamp(17px,1.7vw,19px)/1.6 var(--m);margin:0 0 16px;padding-left:14px;border-left:2px solid var(--acc)}
 .query{padding:10px 14px;background:rgba(255,241,226,.07);font-size:15px;margin-bottom:12px}
 .pipe{list-style:none;margin:0;padding:0;counter-reset:p}
@@ -345,6 +349,7 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 .convo li small{display:block;font-size:12px;color:var(--mute)}
 .convo li.g{border-left-color:#ff5a45;background:rgba(255,90,69,.14)}.convo li.d{border-left-color:#7fe0b8}
 .fx .convo li.hide{opacity:0;transform:translateY(8px)}
+.manu-live iframe{display:block;width:100%;height:560px;border:0;border-radius:14px;background:transparent}
 @media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.demo{grid-template-columns:minmax(0,1fr)}.orb{margin:0 auto}}
 </style>
@@ -358,6 +363,7 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
     <div class="proj" id="ekc">
       <div class="ink">
         <span class="medal">Bronze, Nasscom AI Code Sarathi Hackathon 2026</span>
+        <p class="proofs"><a href="https://lnkd.in/p/gM9syQJE" target="_blank" rel="noopener">The Bronze announcement</a></p>
         <h3>Enterprise Copilot</h3>
         <p class="intro">Every company runs on documents nobody can find: policies, runbooks and tickets spread across drives and wikis. People lose hours searching, and a plain chatbot either makes things up or shows them files they shouldn't see. So we built Enterprise Copilot.</p>
         <p class="what long">Ask the company's documents a question and get a cited answer, from only what your department may see.</p>
@@ -398,19 +404,11 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
           <li>Works offline from the 50 most-used procedures and syncs when it reconnects</li>
         </ul>
         <div class="facts"><span>Gemini Live</span><span>FastAPI WebSockets</span><span>PyMuPDF</span><span>openWakeWord</span><span>Service worker</span></div></div>
+        <p class="proofs"><a href="https://lnkd.in/p/gcQRCwqf" target="_blank" rel="noopener">Manu on LinkedIn</a><a href="https://github.com/Rajashree2002/Voice-Powered-Enterprise-Knowledge-Decision-Agent" target="_blank" rel="noopener">Code on GitHub (team repo)</a></p>
       </div>
-      <div class="card pcard">
-        <div class="demo">
-          <div><div class="orb" id="orb" data-s="listen"><b></b></div><p class="orb-st" id="orbst">Listening</p></div>
-          <ol class="convo" id="convo">
-            <li data-s="listen"><small>Worker</small>CNC 2 la spindle alarm E-204 varudhu.</li>
-            <li data-s="speak"><small>Manu</small>VMC-650 manual, section 5.1. Step 1 of 8: check the spindle load meter.</li>
-            <li class="g" data-s="gate"><small>Manu, lockout gate</small>Step 5 needs lockout. Lock out the machine, then say yes.</li>
-            <li data-s="listen"><small>Worker</small>Yes, locked out.</li>
-            <li class="d" data-s="done"><small>Manu</small>Work order for CNC 2, alarm E-204, read back and raised.</li>
-          </ol>
-        </div>
-        <p class="sample">Sample conversation. Scroll to play it.</p>
+      <div class="pcard manu-live">
+        <iframe id="manuframe" src="manu/index.html" title="Manu, the live voice interface" loading="lazy"></iframe>
+        <p class="sample">The real Manu interface. It plays a full turn when you reach it, or pick a state.</p>
       </div>
     </div>
 
@@ -418,6 +416,7 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
       <h3 style="font-size:clamp(28px,3.4vw,40px);margin-bottom:6px">The armoury</h3>
       <p class="label" style="margin-bottom:18px">The tools I carry, grouped by what they're for.</p>
       <dl class="arms" id="arms"></dl>
+      <p class="proofs"><a href="https://lnkd.in/p/ge9xhy-V" target="_blank" rel="noopener">Databricks certification</a><a href="https://lnkd.in/p/gM9syQJE" target="_blank" rel="noopener">Nasscom Bronze</a></p>
     </div>
   </div>
 </section>
@@ -542,6 +541,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   .battle time{grid-column:2;font-size:12px}
   .battle h3{grid-column:2;font-size:18px;line-height:1.25;margin:2px 0 0}
   .battle .cap{display:none}
+  .battle .how{grid-column:2;font-size:12.5px;margin:4px 0 0}
   .battle .more{grid-column:2;min-height:36px}
   .battle .long{grid-column:1/-1;margin-top:6px}
   .battle p,.battle li{font-size:14.5px}
@@ -549,6 +549,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   .proj{display:block;margin-top:26svh}
   .proj h3{font-size:30px;margin:10px 0 8px}
   .medal{font-size:12px;padding:4px 10px}
+  .proj .proofs{font-size:13.5px}
   .intro{font-size:15.5px;margin:0;border:0;padding:0;font-family:var(--g)}
   .pcard{display:none;margin:8px 22px 0}.open .pcard{display:block}
   .proj ul.pts{font-size:14.5px}
@@ -634,6 +635,9 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
     ground += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(2 + rnd() * 3).toFixed(1)}" ry="${(1 + rnd() * 1.5).toFixed(1)}" fill="${['#f6a9c8', '#ffd4e3', '#e57fa8'][i % 3]}" opacity="${(.5 + rnd() * .5).toFixed(2)}"/>`; }
   $('#bloomBack').innerHTML = back; $('#bloom').innerHTML = front; $('#ground').innerHTML = ground;
 
+  // Manu frame sizes itself
+  addEventListener('message', e => { const h = e.data && e.data.manuHeight; const f = $('#manuframe'), px = Math.ceil(h) + 'px'; if (h && f.style.height !== px) { f.style.height = px; if (window.ScrollTrigger) ScrollTrigger.refresh(); } });
+
   // copy + resume
   $('#copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText('sharansenthilkumar17@gmail.com'); $('#toast').textContent = 'Email copied.'; }
@@ -656,7 +660,7 @@ footer{margin-top:14vh;padding-top:20px;border-top:1px solid rgba(255,241,226,.1
   const orb = $('#orb'), orbst = $('#orbst');
   const sName = { listen: 'Listening', speak: 'Speaking', gate: 'Waiting for yes', done: 'Done' };
   const showCut = n => { states.forEach((s, i) => s.classList.toggle('on', i === n)); kata.forEach((k, i) => k.classList.toggle('on', i < n)); $('#cutn').textContent = n ? `Cut ${n} of 5` : 'Before'; };
-  const showConvo = n => { convo.forEach((li, i) => li.classList.toggle('hide', i >= n)); const c = convo[Math.max(0, n - 1)].dataset.s; orb.dataset.s = c; orbst.textContent = sName[c]; };
+  const showConvo = n => { if (!convo.length) return; convo.forEach((li, i) => li.classList.toggle('hide', i >= n)); const c = convo[Math.max(0, n - 1)].dataset.s; orb.dataset.s = c; orbst.textContent = sName[c]; };
   const showPipe = n => pipe.forEach((li, i) => li.classList.toggle('on', i < n));
 
   // ---------- petals (canvas), colour follows the sky

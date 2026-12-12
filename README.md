@@ -2,7 +2,7 @@
 
 Personal portfolio, told as a samurai story from dusk to a sakura night.
 
-Live at https://sharans17.github.io/portfolio/
+Live at https://sharans17.github.io/Portfolio/
 
 - `index.html`: the whole site in one page (GSAP, ScrollTrigger and Lenis load from public CDNs)
 - `manu/`: the live Manu voice interface shown in the Manu project (three.js)

@@ -349,7 +349,7 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
 .convo li small{display:block;font-size:12px;color:var(--mute)}
 .convo li.g{border-left-color:#ff5a45;background:rgba(255,90,69,.14)}.convo li.d{border-left-color:#7fe0b8}
 .fx .convo li.hide{opacity:0;transform:translateY(8px)}
-.manu-live .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#050706;border:1px solid rgba(255,241,226,.16)}.manu-live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.manu-live .sample a{color:var(--acc)}
+.manu-live .vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#050706;border:1px solid rgba(255,241,226,.16)}.manu-live video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#050706}.manu-live .sample a{color:var(--acc)}
 @media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.demo{grid-template-columns:minmax(0,1fr)}.orb{margin:0 auto}}
 </style>
@@ -407,8 +407,8 @@ nav.top .nr{display:flex;align-items:center;gap:18px}nav.top .li{font-size:15px;
         <p class="proofs"><a href="https://lnkd.in/p/gcQRCwqf" target="_blank" rel="noopener">Manu on LinkedIn</a><a href="https://github.com/Rajashree2002/Voice-Powered-Enterprise-Knowledge-Decision-Agent" target="_blank" rel="noopener">Code on GitHub (team repo)</a></p>
       </div>
       <div class="manu-live">
-        <div class="vid"><iframe src="https://drive.google.com/file/d/1z8GlG90VxHx_JQJ929SP59wrCu8YcfQi/preview" title="Manu demo video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-        <p class="sample">Manu demo video. <a href="https://drive.google.com/file/d/1z8GlG90VxHx_JQJ929SP59wrCu8YcfQi/view" target="_blank" rel="noopener">Open it on Google Drive</a> if it doesn't play here.</p>
+        <div class="vid"><video controls playsinline preload="metadata" poster="manu-demo.jpg"><source src="manu-demo.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+        <p class="sample">Manu demo, 2 minutes, with sound. Also on <a href="https://drive.google.com/file/d/1z8GlG90VxHx_JQJ929SP59wrCu8YcfQi/view" target="_blank" rel="noopener">Google Drive</a>.</p>
       </div>
     </div>
 
